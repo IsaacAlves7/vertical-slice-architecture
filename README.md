@@ -35,6 +35,34 @@ Isso sugere o uso de **MediatR** como mediador, padrão comum em projetos .NET c
 - `Features` — lógica organizada por feature
 - `Middleware` — middlewares customizados
 
-**Vantagem principal**
+> [!Important]
+> **Vantagem principal**: Cada feature é **autossuficiente e isolada** — você modifica `CreateActivity` sem tocar em nada de `GetActivity` ou `Workouts`.
 
-Cada feature é **autossuficiente e isolada** — você modifica `CreateActivity` sem tocar em nada de `GetActivity` ou `Workouts`.
+O Projeto completo seguindo fielmente a estrutura da imagem. Agora vou gerar todos os arquivos:26 arquivos, tudo certo. Agora vou zipar e disponibilizar:Projeto completo! Aqui está o que foi gerado — **26 arquivos** seguindo fielmente a estrutura da imagem:
+
+**Para rodar localmente:**
+
+```bash
+cd RunTracker.API
+dotnet restore
+dotnet run
+```
+
+Acesse: `http://localhost:5000/swagger`
+
+**O que foi implementado:**
+
+| Slice | Arquivos |
+|---|---|
+| `GetActivity` | Query, QueryHandler, Response, Endpoint |
+| `CreateActivity` | Command, Handler, Validator, Endpoint |
+| `GetWorkout` | Query, QueryHandler, Response, Endpoint |
+| `CreateWorkout` | Command, Handler, Validator, Endpoint |
+
+**Decisões técnicas:**
+- **Carter** para os endpoints (Minimal API por módulo, sem Controllers)
+- **MediatR** como mediador entre endpoint e handler
+- **FluentValidation** com validação inline no endpoint antes de despachar o comando
+- **Mapster** para mapeamento automático Command → Entity e Entity → Response
+- **SQLite** com `EnsureCreated` no startup — sem necessidade de rodar migrations manualmente
+- **ExceptionHandlingMiddleware** centraliza todos os erros com resposta JSON padronizada
