@@ -1,3 +1,5 @@
+> Versículo chave: "Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos." - Provérbios 16:3
+
 # Vertical Slice Architecture 
 A **Vertical Slice Architecture** é um estilo de arquitetura de software que organiza uma aplicação em torno de funcionalidades completas (features) em vez de organizá-la por camadas técnicas. Em outras palavras, em vez de separar o projeto em pastas como Controllers, Services, Repositories, Models e DTOs, ela agrupa tudo o que uma determinada funcionalidade precisa em um único lugar. A ideia central é que cada "fatia vertical" represente um caso de uso completo da aplicação, contendo toda a lógica necessária para executar aquela funcionalidade, desde a entrada da requisição até o acesso ao banco de dados e o retorno da resposta.
 
